@@ -1,0 +1,82 @@
+﻿@model UsersApp.Models.Ticket
+
+@{
+    ViewData["Title"] = "Create";
+}
+<h1 class="display-4">Welcome to Dashboard </h1>
+    <p>
+            You are logged in as:
+<strong>
+    @(User?.Identity?.Name ?? "Unknown User")
+</strong>
+  </p>
+
+<h2>Create Ticket</h2>
+
+
+<form asp-action="Create" enctype="multipart/form-data" method="post">
+
+    <div class="form-group col-md-4">
+        <label asp-for="TicketTo"></label>
+        <input asp-for="TicketTo" class="form-control" />
+        <span asp-validation-for="TicketTo" class="text-danger"></span>
+    </div>
+
+    <div class="form-group col-md-4">
+        <label asp-for="Contact"></label>
+        <input asp-for="Contact" class="form-control" />
+        <span asp-validation-for="Contact" class="text-danger"></span>
+    </div>
+
+    <div class="form-group col-md-4">
+        <label asp-for="Summary"></label>
+        <input asp-for="Summary" class="form-control" />
+        <span asp-validation-for="Summary" class="text-danger"></span>
+    </div>
+
+    <div class="form-group col-md-4">
+        <label asp-for="Description"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="form-group col-md-4">
+
+        <label asp-for="AssignedTo"></label>
+        <input asp-for="AssignedTo" class="form-control"/>
+        <span asp-validation-for="Contact" class="text-danger"></span>
+
+    </div>
+
+    <div class="form-group col-md-4">
+        <label asp-for="Priority"></label>
+        <select asp-for="Priority" class="form-control">
+            <option value="">-- Select Priority --</option>
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+            <option>Critical</option>
+        </select>
+        <span asp-validation-for="Priority" class="text-danger"></span>
+    </div>
+
+    <div class="form-group col-md-4">
+        <label asp-for="Category"></label>
+        <input asp-for="Category" class="form-control" />
+        <span asp-validation-for="Category" class="text-danger"></span>
+    </div>
+
+    <div class="form-group col-md-4">
+        <label asp-for="Location"></label>
+        <input asp-for="Location" class="form-control" />
+        <span asp-validation-for="Location" class="text-danger"></span>
+    </div>
+
+    <div class="form-group col-md-4">
+        <label>Upload File (optional)</label>
+        <input type="file" name="file" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save Ticket</button>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</form>
