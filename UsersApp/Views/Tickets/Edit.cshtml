@@ -1,0 +1,80 @@
+﻿@model UsersApp.Models.Ticket
+
+<h2 class="text-center mb-4">Edit Ticket</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-lg p-4">
+            <form asp-action="Edit" method="post">
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" asp-for="Id" />
+
+                <!-- Ticket To -->
+                <div class="mb-3">
+                    <label asp-for="TicketTo" class="form-label fw-bold"></label>
+                    <input asp-for="TicketTo" class="form-control" />
+                    <span asp-validation-for="TicketTo" class="text-danger"></span>
+                </div>
+
+                <!-- Contact -->
+                <div class="mb-3">
+                    <label asp-for="Contact" class="form-label fw-bold"></label>
+                    <input asp-for="Contact" class="form-control" />
+                    <span asp-validation-for="Contact" class="text-danger"></span>
+                </div>
+
+                <!-- Summary -->
+                <div class="mb-3">
+                    <label asp-for="Summary" class="form-label fw-bold"></label>
+                    <input asp-for="Summary" class="form-control" />
+                    <span asp-validation-for="Summary" class="text-danger"></span>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label fw-bold"></label>
+                    <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="AssignedTo" class="form-label fw-bold"></label>
+                        <input asp-for="AssignedTo" class="form-control" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Priority" class="form-label fw-bold"></label>
+                        <select asp-for="Priority" class="form-control">
+                            <option value="">-- Select Priority --</option>
+                            <option>Low</option>
+                            <option>Medium</option>
+                            <option>High</option>
+                            <option>Critical</option>
+                        </select>
+                        <span asp-validation-for="Priority" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- Category -->
+                <div class="mb-3">
+                    <label asp-for="Category" class="form-label fw-bold"></label>
+                    <input asp-for="Category" class="form-control" />
+                </div>
+
+                <!-- Location -->
+                <div class="mb-3">
+                    <label asp-for="Location" class="form-label fw-bold"></label>
+                    <input asp-for="Location" class="form-control" />
+                </div>
+
+                <!-- Buttons -->
+                <div class="d-flex justify-content-end gap-2">
+                    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

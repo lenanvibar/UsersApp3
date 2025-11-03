@@ -1,0 +1,59 @@
+Del C:\Backup\Delivery.bak
+Del C:\Backup\dtr.bak
+Del C:\Backup\HIRADC.bak
+Del C:\Backup\InspectionDataSheet.bak
+Del C:\Backup\inventory.bak
+Del C:\Backup\NC_Monitoring.bak
+Del C:\Backup\Quotation.bak
+Del C:\Backup\Shop_Floor_Control.bak
+Del C:\Backup\training.bak
+Del C:\Backup\VM_Board.bak
+Del C:\Backup\wip_price.bak
+Del C:\Backup\Asset_Monitoring.bak
+Del C:\Backup\mrp2_op_result.bak
+
+
+@echo off
+cls
+echo Delivery
+sqlcmd -E -S SV1126\sqlexpress -Q "BACKUP DATABASE Delivery TO DISK ='C:\Backup\Delivery.bak'"
+
+echo dtr
+sqlcmd -E -S SV1126\sqlexpress -Q "BACKUP DATABASE dtr TO DISK ='C:\Backup\dtr.bak'"
+
+echo HIRADC
+sqlcmd -E -S SV1126\sqlexpress -Q "BACKUP DATABASE HIRADC TO DISK ='C:\Backup\HIRADC.bak'"
+
+echo InspectionDataSheet
+sqlcmd -E -S SV1126\sqlexpress -Q "BACKUP DATABASE InspectionDataSheet TO DISK ='C:\Backup\InspectionDataSheet.bak'"
+
+echo inventory
+sqlcmd -E -S SV1126\sqlexpress -Q "BACKUP DATABASE inventory TO DISK ='C:\Backup\inventory.bak'"
+
+echo NC_Monitoring
+sqlcmd -E -S SV1126\sqlexpress -Q "BACKUP DATABASE NC_Monitoring TO DISK ='C:\Backup\NC_Monitoring.bak'"
+
+echo Quotation
+sqlcmd -E -S localhost\sqlexpress -Q "BACKUP DATABASE Quotation TO DISK ='C:\Backup\Quotation.bak'"
+
+echo Shop_Floor_Control
+sqlcmd -E -S SV1126\sqlexpress -Q "BACKUP DATABASE Shop_Floor_Control TO DISK ='C:\Backup\Shop_Floor_Control.bak'"
+
+echo training
+sqlcmd -E -S SV1126\sqlexpress -Q "BACKUP DATABASE training TO DISK ='C:\Backup\training.bak'"
+
+echo VM_Board
+sqlcmd -E -S SV1126\sqlexpress -Q "BACKUP DATABASE VM_Board TO DISK ='C:\Backup\VM_Board.bak'"
+
+echo wip_price
+sqlcmd -E -S SV1126\sqlexpress -Q "BACKUP DATABASE wip_price TO DISK ='C:\Backup\wip_price.bak'"
+
+echo Asset_Monitoring
+sqlcmd -E -S SV1126\sqlexpress -Q "BACKUP DATABASE Asset_Monitoring TO DISK ='C:\Backup\Asset_Monitoring.bak'"
+
+echo mrp2_op_result
+sqlcmd -E -S SV1126\sqlexpress -Q "BACKUP DATABASE mrp2_op_result TO DISK ='C:\Backup\mrp2_op_result.bak'"
+
+
+echo COMPLETED!!!
+pause
